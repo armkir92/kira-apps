@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Privacy policy for Receipts for Android, published by Armen Kirakosyan under Kira Apps.">
+  <title>Privacy policy — Receipts — Kira Apps</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">Kira Apps</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../">Home</a>
+        <a href="./" aria-current="page">Privacy Policy</a>
+        <a href="../terms-of-service/">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="prose">
+      <h1>Privacy policy</h1>
+      <p class="meta"><strong>Last updated:</strong> December 21, 2026</p>
+      <p>This policy describes Receipts for Android, the app published on Google Play with package name <code>com.armkir92.receipts</code>. It is published at <a href="https://armkir92.github.io/kira-apps/receipts/privacy-policy/">https://armkir92.github.io/kira-apps/receipts/privacy-policy/</a>.</p>
+      <p>I am Armen Kirakosyan, an individual in Armenia. I publish Receipts under my personal Google Play developer account, Kira Apps. Receipts is not a company product, and this version has no user accounts.</p>
+
+      <h2>What the app does</h2>
+      <p>You import a WhatsApp chat export (a <code>.txt</code> or <code>.zip</code> file). You pick the file, or you send it to Receipts from the Android share sheet. Receipts reads that export on the phone and calculates statistics there. The statistics are for fun. They are not a scientific study, a psychological measure, a compatibility test, medical or relationship advice, or a judgment of anyone's feelings.</p>
+      <p>The parsed chat stays in memory while the app is open. That includes participant names, message text, and timestamps, and the statistics calculated from them. The screens and the share cards show names, counts, and summary statistics. They do not print the chat transcript. Nothing in that memory is written to a database. This version does not use AsyncStorage, SQLite, or any other saved store for the chat.</p>
+
+      <h2>What I do not do</h2>
+      <p>I do not collect your chat. I do not sell personal information, and I do not share it with advertisers or data brokers. There is no account, no ads, and no analytics. There is no crash-reporting SDK. Receipts does not send your chat to a server.</p>
+      <p>Google Play's Data safety form uses "collect" for data the app transmits off the phone, and "share" for data it transfers to a third party. On-device processing is outside those definitions. If a later version starts sending data off the phone, I will update this policy and the Play form before that version ships.</p>
+
+      <h2>Files on the phone</h2>
+      <p>Imports are limited to 50 MB.</p>
+      <p>When you pick an export, the Android file picker can copy it into the app cache, in a <code>DocumentPicker</code> folder, so Receipts can read it. Receipts deletes that copy after reading it. If the delete fails, <strong>Delete all my data</strong> removes a leftover <code>DocumentPicker</code> copy.</p>
+      <p>When you share an export into Receipts, the app copies the file into a <code>ShareIntake</code> folder in the app cache, reads it, and deletes that copy. The share uses the temporary permission Android gives for that send. Receipts does not keep a lasting permission to your storage, and it does not ask for permission to read your photos, videos, or audio. A file that is only a photo, video, or audio clip is not copied in. A <code>.zip</code> is opened on the phone. If the archive has a known chat file name, that entry is the one unpacked. If no known chat file name is found, other non-media zip entries may be decompressed in memory until one parses. Photos and videos stay compressed.</p>
+      <p>A crash can leave a <code>ShareIntake</code> folder behind. The next time the app process starts, it removes old <code>ShareIntake</code> folders from that cache. <strong>Delete all my data</strong> also removes a <code>ShareIntake</code> or <code>DocumentPicker</code> folder that is still in the cache or in the app's documents folder.</p>
+      <p><strong>Delete all my data</strong> is on the Privacy screen. After you confirm, Receipts clears the in-memory chat and its statistics, clears the remembered import error described below, and deletes leftover import copies. When that finishes, you return to Home with no chat loaded. If a leftover copy cannot be removed, the chat is still cleared from memory, you stay on the Privacy screen, and you can try again. Closing the app also drops the in-memory chat. Uninstalling Receipts removes the app's files from the phone.</p>
+      <p>Other files the phone keeps for the app, such as its own image cache, are not your chat, and <strong>Delete all my data</strong> leaves them in place.</p>
+
+      <h2>The intro flag</h2>
+      <p>Receipts saves one flag: whether you have already seen the intro. On Android it is a file named <code>onboarding-seen</code> in the app documents folder. Its contents are the character <code>1</code>. It contains no chat text, names, or file names. <strong>Delete all my data</strong> does not remove it, so the intro is not shown again.</p>
+
+      <h2>Android backup</h2>
+      <p><code>app.json</code> sets <code>android.allowBackup</code> to <code>false</code>. Android backup does not copy Receipts files from the app's documents folder to the Google account on the phone. The intro flag stays on the device.</p>
+      <p>Chat exports are handled in the cache. The parsed chat is only in memory.</p>
+
+      <h2>Share cards and the gallery</h2>
+      <p>You can turn a result card into a PNG. On Android, that image is written to a temporary file. You can hand it to another app through the Android share sheet, or save it to your gallery.</p>
+      <p>The picture shows the card: participant names as they appear in the export, counts, and summary statistics, plus the Receipts label. You choose the share target. Receipts does not upload the picture. After the share or save finishes, Receipts deletes the temporary file.</p>
+      <p>Saving asks only for permission to add a photo. The save call is write-only. Receipts does not read your gallery. If you deny that permission, the image is not saved.</p>
+
+      <h2>Support email</h2>
+      <p><strong>Email support</strong> opens your email app with a draft. Nothing is sent until you send it yourself. The contact address is <a href="mailto:receiptsapp.support@gmail.com">receiptsapp.support@gmail.com</a>. The app builds the draft from this list only:</p>
+      <ul>
+        <li>the app version</li>
+        <li>the operating system and its version</li>
+        <li>the device model, when the phone already reports one (the name you gave the phone is not included)</li>
+        <li>the error code from the last import that failed, if there was one</li>
+        <li>whether that file was a <code>.txt</code> or a <code>.zip</code></li>
+      </ul>
+      <p>The draft does not include chat text, names, or file names. The error code and the <code>.txt</code> or <code>.zip</code> label stay in memory so the draft can name them. They are dropped when you close the app, and <strong>Delete all my data</strong> clears them too.</p>
+      <p>If you send the email, your mail app delivers it, and the message includes your address as the sender. I receive only what you send. There is no account to attach it to.</p>
+
+      <h2>Network and third-party code</h2>
+      <p>Receipts does not send your chat to a server. Receipts does not include an analytics SDK, a crash-reporting SDK, an advertising SDK, or a payments SDK.</p>
+      <p>The Privacy screen has links to this privacy policy and to the terms of service. Tapping a link opens that hosted page in the browser. Opening those pages does not send the chat.</p>
+      <p>The generated Android manifest does declare <code>android.permission.INTERNET</code>. That permission comes from the Expo prebuild template and from the <code>expo-file-system</code> library manifest. Receipts uses the network when you open the privacy policy or the terms of service. <code>expo-file-system</code> also contains download and upload code. Receipts does not call that code. It uses the library to read and delete local files.</p>
+      <p>The libraries that handle your files on the phone are Expo modules (<code>expo-document-picker</code>, <code>expo-file-system</code>, <code>expo-sharing</code>, <code>expo-media-library</code>, <code>expo-linking</code>, and <code>expo-constants</code>), <code>fflate</code> (used to unzip the chat text on the phone), and <code>react-native-view-shot</code> (used to capture the card image on the phone). The Privacy screen uses <code>expo-web-browser</code> to open the hosted privacy policy and terms of service.</p>
+
+      <h2>Permissions the Android build declares</h2>
+      <p>There is no checked-in <code>android/</code> project. Continuous Native Generation builds the manifest from <code>app.json</code>, the Expo prebuild template, and the libraries above. For this repository, the release manifest declares:</p>
+      <ul>
+        <li><code>INTERNET</code>, from the Expo template and <code>expo-file-system</code>. Receipts uses it when you open the privacy policy or the terms of service. Chat analysis does not use the network.</li>
+        <li><code>WRITE_EXTERNAL_STORAGE</code>, limited to Android 12 and earlier (<code>maxSdkVersion</code> 32), from the Expo template, <code>expo-file-system</code>, and <code>expo-media-library</code>. It is there so an older phone can add a card image to the gallery.</li>
+        <li>The internal permission <code>com.armkir92.receipts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>.</li>
+        <li>The custom URL scheme <code>receipts</code>, from Expo Router. Receipts does not import a chat from a link.</li>
+      </ul>
+      <p><code>app.json</code> blocks these permissions, and prebuild marks them removed: <code>READ_EXTERNAL_STORAGE</code>, <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, <code>READ_MEDIA_AUDIO</code>, <code>READ_MEDIA_VISUAL_USER_SELECTED</code>, <code>ACCESS_MEDIA_LOCATION</code>, <code>SYSTEM_ALERT_WINDOW</code>, and <code>VIBRATE</code>. <code>SYSTEM_ALERT_WINDOW</code> and <code>VIBRATE</code> are not declared in the release manifest. Receipts does not draw over other apps and does not vibrate. The share-intake module adds no permission of its own. It receives the file Android passes for that one share.</p>
+      <p>The generated manifest also contains package-visibility queries. They come from the Expo template (<code>VIEW</code> for <code>https</code>), <code>expo-document-picker</code> (<code>OPEN_DOCUMENT</code>), <code>expo-file-system</code> (<code>OPEN_DOCUMENT_TREE</code> and <code>VIEW</code> for <code>*/*</code>), <code>expo-sharing</code> (<code>SEND</code>), and <code>expo-web-browser</code> (Custom Tabs). A <code>mailto:</code> link does not add a query. Receipts does not collect a list of installed apps.</p>
+
+      <h2>Children</h2>
+      <p>Receipts is for people aged 13 and older. It is not directed at children under 13. Do not use it if you are under 13.</p>
+
+      <h2>Paid subscriptions (not active)</h2>
+      <p>This section describes a feature that is not in the app. There is nothing to buy, there is no billing permission, and RevenueCat is not installed.</p>
+      <p>If and when a paid subscription is offered, billing is handled by Google Play; subscription status may be processed by RevenueCat. That check is not in the app today. It would not upload your chat. Before any such version ships, I will update this policy and the Google Play Data safety form.</p>
+
+      <h2>Changes</h2>
+      <p>I may update this policy by posting a new version and changing the date above. The new version applies from that date.</p>
+
+      <h2>Contact</h2>
+      <address>
+        Armen Kirakosyan<br>
+        Kira Apps<br>
+        Armenia<br>
+        <a href="mailto:receiptsapp.support@gmail.com">receiptsapp.support@gmail.com</a>
+      </address>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="../../">Kira Apps</a> · Receipts for Android</p>
+      <nav class="site-nav" aria-label="Footer">
+        <a href="../../">Home</a>
+        <a href="./" aria-current="page">Privacy Policy</a>
+        <a href="../terms-of-service/">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
