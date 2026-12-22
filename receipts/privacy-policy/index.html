@@ -24,7 +24,7 @@
     <article class="prose">
       <h1>Privacy policy</h1>
       <p class="meta"><strong>Last updated:</strong> December 21, 2026</p>
-      <p>This policy describes Receipts for Android, the app published on Google Play with package name <code>com.armkir92.receipts</code>. It is published at <a href="https://armkir92.github.io/kira-apps/receipts/privacy-policy/">https://armkir92.github.io/kira-apps/receipts/privacy-policy/</a>.</p>
+      <p>This policy describes Receipts for Android, the app published on Google Play with package name <code>com.kiraapps.receipts</code>. It is published at <a href="https://armkir92.github.io/kira-apps/receipts/privacy-policy/">https://armkir92.github.io/kira-apps/receipts/privacy-policy/</a>.</p>
       <p>I am Armen Kirakosyan, an individual in Armenia. I publish Receipts under my personal Google Play developer account, Kira Apps. Receipts is not a company product, and this version has no user accounts.</p>
 
       <h2>What the app does</h2>
@@ -78,7 +78,7 @@
       <ul>
         <li><code>INTERNET</code>, from the Expo template and <code>expo-file-system</code>. Receipts uses it when you open the privacy policy or the terms of service. Chat analysis does not use the network.</li>
         <li><code>WRITE_EXTERNAL_STORAGE</code>, limited to Android 12 and earlier (<code>maxSdkVersion</code> 32), from the Expo template, <code>expo-file-system</code>, and <code>expo-media-library</code>. It is there so an older phone can add a card image to the gallery.</li>
-        <li>The internal permission <code>com.armkir92.receipts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>.</li>
+        <li>The internal permission <code>com.kiraapps.receipts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>.</li>
         <li>The custom URL scheme <code>receipts</code>, from Expo Router. Receipts does not import a chat from a link.</li>
       </ul>
       <p><code>app.json</code> blocks these permissions, and prebuild marks them removed: <code>READ_EXTERNAL_STORAGE</code>, <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, <code>READ_MEDIA_AUDIO</code>, <code>READ_MEDIA_VISUAL_USER_SELECTED</code>, <code>ACCESS_MEDIA_LOCATION</code>, <code>SYSTEM_ALERT_WINDOW</code>, and <code>VIBRATE</code>. <code>SYSTEM_ALERT_WINDOW</code> and <code>VIBRATE</code> are not declared in the release manifest. Receipts does not draw over other apps and does not vibrate. The share-intake module adds no permission of its own. It receives the file Android passes for that one share.</p>
