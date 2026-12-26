@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Privacy policy for Receipts for Android, published by Armen Kirakosyan under Kira Apps.">
+  <meta name="description" content="Privacy policy for Receipts for Android and iOS, published by Armen Kirakosyan under Kira Apps.">
   <title>Privacy policy — Receipts — Kira Apps</title>
   <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -23,37 +23,40 @@
   <main id="main">
     <article class="prose">
       <h1>Privacy policy</h1>
-      <p class="meta"><strong>Last updated:</strong> December 21, 2026</p>
-      <p>This policy describes Receipts for Android, the app published on Google Play with package name <code>com.kiraapps.receipts</code>. It is published at <a href="https://armkir92.github.io/kira-apps/receipts/privacy-policy/">https://armkir92.github.io/kira-apps/receipts/privacy-policy/</a>.</p>
-      <p>I am Armen Kirakosyan, an individual in Armenia. I publish Receipts under my personal Google Play developer account, Kira Apps. Receipts is not a company product, and this version has no user accounts.</p>
+      <p class="meta"><strong>Last updated:</strong> December 26, 2026</p>
+      <p>This policy describes Receipts for Android and iOS. On Google Play the Android package name is <code>com.kiraapps.receipts</code>. On the Apple App Store the iOS bundle identifier is <code>com.kiraapps.receipts</code>. It is published at <a href="https://armkir92.github.io/kira-apps/receipts/privacy-policy/">https://armkir92.github.io/kira-apps/receipts/privacy-policy/</a>.</p>
+      <p>I am Armen Kirakosyan, an individual in Armenia. I publish Receipts under my personal developer accounts as Kira Apps. Receipts is not a company product, and this version has no user accounts.</p>
 
       <h2>What the app does</h2>
-      <p>You import a WhatsApp chat export (a <code>.txt</code> or <code>.zip</code> file). You pick the file, or you send it to Receipts from the Android share sheet. Receipts reads that export on the phone and calculates statistics there. The statistics are for fun. They are not a scientific study, a psychological measure, a compatibility test, medical or relationship advice, or a judgment of anyone's feelings.</p>
-      <p>The parsed chat stays in memory while the app is open. That includes participant names, message text, and timestamps, and the statistics calculated from them. The screens and the share cards show names, counts, and summary statistics. They do not print the chat transcript. Nothing in that memory is written to a database. This version does not use AsyncStorage, SQLite, or any other saved store for the chat.</p>
+      <p>You import a WhatsApp chat export (a <code>.txt</code> or <code>.zip</code> file). On Android you pick the file, or you send it to Receipts from the Android share sheet. On iOS you pick the file with the Files document picker. Receipts reads that export on the phone and calculates statistics there. The statistics are for fun. They are not a scientific study, a psychological measure, a compatibility test, medical or relationship advice, or a judgment of anyone's feelings.</p>
+      <p>Receipts reads the export on the phone. Individual message text, per-message timestamps, and the parsed transcript stay in memory only while the chat is being analyzed. They are never written to disk. After the stats are calculated, the raw messages are discarded. The screens and the share cards show names, counts, and summary statistics. They do not print the chat transcript.</p>
+      <p>The computed summary stats, plus a small amount of display metadata (a saved-entry id, the chat title or filename, participant display names, import time, message count, and aggregate dates such as the date range, streak dates, longest silence window, and most active day), are saved locally on this phone so you can reopen them later. On Android and iOS that store is a file named <code>saved-chat-stats.json</code> in the app documents folder. Receipts never transmits anything in that file off your device. OS backup behavior is described in the Device backups section below. This version does not use AsyncStorage or SQLite. <strong>Delete all my data</strong> erases the saved stats immediately.</p>
 
       <h2>What I do not do</h2>
-      <p>I do not collect your chat. I do not sell personal information, and I do not share it with advertisers or data brokers. There is no account, no ads, and no analytics. There is no crash-reporting SDK. Receipts does not send your chat to a server.</p>
-      <p>Google Play's Data safety form uses "collect" for data the app transmits off the phone, and "share" for data it transfers to a third party. On-device processing is outside those definitions. If a later version starts sending data off the phone, I will update this policy and the Play form before that version ships.</p>
+      <p>I do not collect your chat. I do not sell personal information, and I do not share it with advertisers or data brokers. There is no account, no ads, and no analytics. There is no crash-reporting SDK. Receipts does not send your chat to a server. The iOS privacy manifest sets tracking to false, lists no tracking domains, and lists no collected data types.</p>
+      <p>Google Play's Data safety form uses "collect" for data the app transmits off the phone, and "share" for data it transfers to a third party. On-device processing is outside those definitions. If a later version starts sending data off the phone, I will update this policy, the Play form, and the App Store privacy answers before that version ships.</p>
 
       <h2>Files on the phone</h2>
       <p>Imports are limited to 50 MB.</p>
-      <p>When you pick an export, the Android file picker can copy it into the app cache, in a <code>DocumentPicker</code> folder, so Receipts can read it. Receipts deletes that copy after reading it. If the delete fails, <strong>Delete all my data</strong> removes a leftover <code>DocumentPicker</code> copy.</p>
-      <p>When you share an export into Receipts, the app copies the file into a <code>ShareIntake</code> folder in the app cache, reads it, and deletes that copy. The share uses the temporary permission Android gives for that send. Receipts does not keep a lasting permission to your storage, and it does not ask for permission to read your photos, videos, or audio. A file that is only a photo, video, or audio clip is not copied in. A <code>.zip</code> is opened on the phone. If the archive has a known chat file name, that entry is the one unpacked. If no known chat file name is found, other non-media zip entries may be decompressed in memory until one parses. Photos and videos stay compressed.</p>
-      <p>A crash can leave a <code>ShareIntake</code> folder behind. The next time the app process starts, it removes old <code>ShareIntake</code> folders from that cache. <strong>Delete all my data</strong> also removes a <code>ShareIntake</code> or <code>DocumentPicker</code> folder that is still in the cache or in the app's documents folder.</p>
-      <p><strong>Delete all my data</strong> is on the Privacy screen. After you confirm, Receipts clears the in-memory chat and its statistics, clears the remembered import error described below, and deletes leftover import copies. When that finishes, you return to Home with no chat loaded. If a leftover copy cannot be removed, the chat is still cleared from memory, you stay on the Privacy screen, and you can try again. Closing the app also drops the in-memory chat. Uninstalling Receipts removes the app's files from the phone.</p>
+      <p>When you pick an export, the Android file picker or the iOS Files document picker can copy it into the app cache, in a <code>DocumentPicker</code> folder, so Receipts can read it. Receipts deletes that copy after reading it. If the delete fails, <strong>Delete all my data</strong> removes a leftover <code>DocumentPicker</code> copy.</p>
+      <p>When you share an export into Receipts on Android, the app copies the file into a <code>ShareIntake</code> folder in the app cache, reads it, and deletes that copy. The share uses the temporary permission Android gives for that send. Receipts does not keep a lasting permission to your storage, and it does not ask for permission to read your photos, videos, or audio. A file that is only a photo, video, or audio clip is not copied in. A <code>.zip</code> is opened on the phone. If the archive has a known chat file name, that entry is the one unpacked. If no known chat file name is found, other non-media zip entries may be decompressed in memory until one parses. Photos and videos stay compressed.</p>
+      <p>A crash can leave a <code>ShareIntake</code> folder behind on Android. The next time the app process starts, it removes old <code>ShareIntake</code> folders from that cache. <strong>Delete all my data</strong> also removes a <code>ShareIntake</code> or <code>DocumentPicker</code> folder that is still in the cache or in the app's documents folder.</p>
+      <p><strong>Delete all my data</strong> is on the Privacy screen. After you confirm, Receipts erases the saved stats file, clears any in-memory analysis, clears the remembered import error described below, and deletes leftover import copies. When that finishes, you return to Home with no chat loaded. If a leftover copy cannot be removed, the saved stats are still cleared, you stay on the Privacy screen, and you can try again. Closing the app drops any in-memory message text. The saved summary stats stay on the phone until you delete them. Uninstalling Receipts removes the app's files from the phone.</p>
       <p>Other files the phone keeps for the app, such as its own image cache, are not your chat, and <strong>Delete all my data</strong> leaves them in place.</p>
 
-      <h2>The intro flag</h2>
-      <p>Receipts saves one flag: whether you have already seen the intro. On Android it is a file named <code>onboarding-seen</code> in the app documents folder. Its contents are the character <code>1</code>. It contains no chat text, names, or file names. <strong>Delete all my data</strong> does not remove it, so the intro is not shown again.</p>
+      <h2>Saved stats, the intro flag, and language</h2>
+      <p>Receipts saves computed summary stats on this phone, as described above. It also saves one flag: whether you have already seen the intro. On Android and iOS the intro flag is a file named <code>onboarding-seen</code> in the app documents folder. Its contents are the character <code>1</code>. It contains no chat text, names, or file names. <strong>Delete all my data</strong> removes the saved stats and does not remove the intro flag, so the intro is not shown again.</p>
+      <p>If you pick a language in Settings, Receipts saves that choice in a file named <code>language-preference</code> in the app documents folder. <strong>Delete all my data</strong> removes that language file.</p>
 
-      <h2>Android backup</h2>
-      <p><code>app.json</code> sets <code>android.allowBackup</code> to <code>false</code>. Android backup does not copy Receipts files from the app's documents folder to the Google account on the phone. The intro flag stays on the device.</p>
-      <p>Chat exports are handled in the cache. The parsed chat is only in memory.</p>
+      <h2>Device backups</h2>
+      <p><code>app.json</code> sets <code>android.allowBackup</code> to <code>false</code>. Android backup does not copy Receipts files from the app's documents folder to the Google account on the phone. The intro flag, the language file, and the saved stats file stay on the Android device.</p>
+      <p>On iOS, files in the app documents folder can be included in an iCloud or computer backup if you have that backup turned on for the phone. That backup stays in your Apple account or on your computer. I do not receive it. Uninstalling Receipts removes the app's files from the phone. A later restore of a backup can put those files back on a phone you control.</p>
+      <p>Chat exports are handled in the cache. Raw message text is only in memory. Computed summary stats are saved locally so you can revisit them.</p>
 
-      <h2>Share cards and the gallery</h2>
-      <p>You can turn a result card into a PNG. On Android, that image is written to a temporary file. You can hand it to another app through the Android share sheet, or save it to your gallery.</p>
+      <h2>Share cards and photos</h2>
+      <p>You can turn a result card into a PNG. On Android and iOS, that image is written to a temporary file. You can hand it to another app through the system share sheet, or save it to your gallery on Android or to Photos on iOS.</p>
       <p>The picture shows the card: participant names as they appear in the export, counts, and summary statistics, plus the Receipts label. You choose the share target. Receipts does not upload the picture. After the share or save finishes, Receipts deletes the temporary file.</p>
-      <p>Saving asks only for permission to add a photo. The save call is write-only. Receipts does not read your gallery. If you deny that permission, the image is not saved.</p>
+      <p>Saving asks only for permission to add a photo. The save call is write-only. On iOS the usage string is for adding the exported card to the photo library. Receipts does not read your gallery or photo library. If you deny that permission, the image is not saved.</p>
 
       <h2>Support email</h2>
       <p><strong>Email support</strong> opens your email app with a draft. Nothing is sent until you send it yourself. The contact address is <a href="mailto:receiptsapp.support@gmail.com">receiptsapp.support@gmail.com</a>. The app builds the draft from this list only:</p>
@@ -84,12 +87,15 @@
       <p><code>app.json</code> blocks these permissions, and prebuild marks them removed: <code>READ_EXTERNAL_STORAGE</code>, <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, <code>READ_MEDIA_AUDIO</code>, <code>READ_MEDIA_VISUAL_USER_SELECTED</code>, <code>ACCESS_MEDIA_LOCATION</code>, <code>SYSTEM_ALERT_WINDOW</code>, and <code>VIBRATE</code>. <code>SYSTEM_ALERT_WINDOW</code> and <code>VIBRATE</code> are not declared in the release manifest. Receipts does not draw over other apps and does not vibrate. The share-intake module adds no permission of its own. It receives the file Android passes for that one share.</p>
       <p>The generated manifest also contains package-visibility queries. They come from the Expo template (<code>VIEW</code> for <code>https</code>), <code>expo-document-picker</code> (<code>OPEN_DOCUMENT</code>), <code>expo-file-system</code> (<code>OPEN_DOCUMENT_TREE</code> and <code>VIEW</code> for <code>*/*</code>), <code>expo-sharing</code> (<code>SEND</code>), and <code>expo-web-browser</code> (Custom Tabs). A <code>mailto:</code> link does not add a query. Receipts does not collect a list of installed apps.</p>
 
+      <h2>Permissions the iOS build uses</h2>
+      <p>The iOS app asks only to add a photo when you save a share card. <code>app.json</code> sets <code>photosPermission</code> to <code>false</code> on the media-library plugin, so Receipts does not request permission to read the photo library. Import uses the system Files document picker. Receipts does not register a lasting permission to your files.</p>
+
       <h2>Children</h2>
       <p>Receipts is for people aged 13 and older. It is not directed at children under 13. Do not use it if you are under 13.</p>
 
       <h2>Paid subscriptions (not active)</h2>
       <p>This section describes a feature that is not in the app. There is nothing to buy, there is no billing permission, and RevenueCat is not installed.</p>
-      <p>If and when a paid subscription is offered, billing is handled by Google Play; subscription status may be processed by RevenueCat. That check is not in the app today. It would not upload your chat. Before any such version ships, I will update this policy and the Google Play Data safety form.</p>
+      <p>If and when a paid subscription is offered, billing is handled by Google Play on Android and by the Apple App Store on iOS; subscription status may be processed by RevenueCat. That check is not in the app today. It would not upload your chat. Before any such version ships, I will update this policy, the Google Play Data safety form, and the App Store privacy answers.</p>
 
       <h2>Changes</h2>
       <p>I may update this policy by posting a new version and changing the date above. The new version applies from that date.</p>
@@ -105,7 +111,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p><a href="../../">Kira Apps</a> · Receipts for Android</p>
+      <p><a href="../../">Kira Apps</a> · Receipts for Android and iOS</p>
       <nav class="site-nav" aria-label="Footer">
         <a href="../../">Home</a>
         <a href="./" aria-current="page">Privacy Policy</a>
