@@ -23,18 +23,18 @@
   <main id="main">
     <article class="prose">
       <h1>Privacy policy</h1>
-      <p class="meta"><strong>Last updated:</strong> December 26, 2026</p>
+      <p class="meta"><strong>Last updated:</strong> December 27, 2026</p>
       <p>This policy describes Twistle for Android and iOS. It is published at <a href="https://armkir92.github.io/kira-apps/twistle/privacy-policy/">https://armkir92.github.io/kira-apps/twistle/privacy-policy/</a>.</p>
-      <p>I am Armen Kirakosyan, an individual in Armenia. I publish Twistle under my personal developer accounts as Kira Apps. Twistle is not a company product. Twistle has no email or password account. Optional leaderboards use Firebase Anonymous Authentication, as described below.</p>
+      <p>I am Armen Kirakosyan, an individual in Armenia. I publish Twistle under my personal developer accounts as Kira Apps. Twistle is not a company product. Guest play is the default, and no account is required. Twistle has no email or password account. Guests use Firebase Anonymous Authentication for leaderboards. Players can optionally link Google sign-in or Sign in with Apple, as described below.</p>
 
       <h2>What the app does</h2>
-      <p>Twistle is a daily symmetric loop puzzle. You rotate tiles on the device to close a loop. The puzzle is generated and played on the phone. Twistle is a local-first app. Puzzle play happens on the device and does not need a network connection. Players can play offline without using leaderboards.</p>
+      <p>Twistle is a daily symmetric loop puzzle. You rotate tiles on the device to close a loop. The puzzle is generated and played on the phone. Twistle is a local-first app. Puzzle play happens on the device and does not need a network connection. Players can play offline without using leaderboards or linking an account.</p>
       <p>Daily boards, practice boards, streaks, and archive history are calculated on the device. A solved board can open a spoiler-free share card. Sharing copies that result and can hand it to another app through the system share sheet. You choose whether to share. Twistle does not upload the share card.</p>
-      <p>Optional cross-platform leaderboards can submit puzzle scores through Google Firebase when leaderboard sync is active. That feature is described below.</p>
+      <p>Optional cross-platform leaderboards can submit puzzle scores through Google Firebase when leaderboard sync is active. Players can also optionally save progress by linking an account. Those features are described below.</p>
 
       <h2>What I do not do</h2>
-      <p>I do not operate a Twistle email or password account system. I do not sell personal information. I do not receive your email address or payment card number from Twistle. Leaderboards do not require an email or a real name.</p>
-      <p>Core puzzle progress, streaks, archive history, and settings, including sound and haptics preferences, stay on the device, as described below. Network use happens when you watch a rewarded ad, when you buy or restore Twistle Pro, when leaderboard sync is active, or when you open this privacy policy or the terms of service.</p>
+      <p>I do not operate a Twistle email or password account system. I do not sell personal information. Guest play does not collect an email address. If you link Google or Apple, Firebase Authentication holds the email address that provider shares, as described below. I do not receive your payment card number from Twistle. Leaderboards do not require an email or a real name.</p>
+      <p>For guest play, puzzle progress, streaks, archive history, and settings, including sound and haptics preferences, stay on the device, as described below. Network use happens when you watch a rewarded ad, when you buy or restore Twistle Pro, when leaderboard sync is active, when you link or use an optional account, or when you open this privacy policy or the terms of service.</p>
 
       <h2>Data stored on the device</h2>
       <p>Twistle stores game data locally on your device so you can continue a puzzle and see your history later. That local store includes:</p>
@@ -43,12 +43,23 @@
         <li>solved history and archive dates used for streaks and stats</li>
         <li>sound and haptics preferences, and other settings</li>
       </ul>
-      <p>Those core records remain stored locally on your device. Twistle does not send puzzle progress, streaks, archive history, or settings to a Kira Apps server as part of ordinary play. If leaderboard sync is active, Twistle submits the leaderboard records described below. Uninstalling Twistle removes the app's files from the device. A later restore of a device backup can put those files back on a device you control. I do not receive that backup.</p>
+      <p>For guest play, those core records remain stored locally on your device. Guest puzzle progress stays on the device. Twistle does not send guest puzzle progress, streaks, archive history, or settings to Cloud Firestore. If you link an account, Twistle backs up the records described in Optional accounts and cloud backup. Settings such as sound and haptics stay on the device even if you link an account. If leaderboard sync is active, Twistle submits the leaderboard records described below. Uninstalling Twistle removes the app's files from the device. A later restore of a device backup can put those files back on a device you control. I do not receive that backup.</p>
 
       <h2>Optional Leaderboards (Google Firebase)</h2>
-      <p>Leaderboard sync is optional. If leaderboard sync is active, Twistle uses Firebase Anonymous Authentication and Cloud Firestore to submit puzzle scores for cross-platform leaderboards. Those scores include the size or difficulty bucket, move count, and solve counts. Twistle may also submit an optional player-chosen display name and Pro badge status. No email or real name is required. If you choose a display name, that name is stored with the leaderboard entry so other players can see it.</p>
-      <p>Firebase Anonymous Authentication creates an anonymous identifier for that sync. It does not ask for an email address, a real name, or a password. Google processes the leaderboard data as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>.</p>
+      <p>Leaderboard sync is optional. Guests use Firebase Anonymous Authentication for leaderboards. If leaderboard sync is active, Twistle uses Cloud Firestore to submit puzzle scores for cross-platform leaderboards. Those scores include the size or difficulty bucket, move count, and solve counts. Twistle may also submit an optional player-chosen display name and Pro badge status. Leaderboard entries remain public: display name, scores, and Pro badge. No email or real name is required. If you choose a display name, that name is stored with the leaderboard entry so other players can see it.</p>
+      <p>For guests, Firebase Anonymous Authentication creates an anonymous identifier for that sync. It does not ask for an email address, a real name, or a password. If you have linked Google or Apple, leaderboard entries still remain public in the same way. Google processes the leaderboard data as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>.</p>
       <p>Players can play offline without using leaderboards. Puzzle play, streaks, archive history, and settings continue to work on the device when leaderboard sync is off or the device has no network.</p>
+
+      <h2>Optional accounts and cloud backup</h2>
+      <p>Guest play is the default. No account is required. Guests use Firebase Anonymous Authentication for leaderboards. Guest puzzle progress stays on the device.</p>
+      <p>Players can optionally link Google sign-in on Android and iOS, or Sign in with Apple on iOS, from the Stats tab, Save your progress. Firebase Authentication then holds the account identifier and the email address the provider shares. Apple may share a private relay address. The provider may also share a profile name.</p>
+      <p>For linked accounts, Twistle backs up puzzle history, played dates and streaks, the display name, and up to the latest 3 days of in-progress boards to Cloud Firestore in Europe. Only that player can read or write this backup. Settings such as sound and haptics stay on the device. Pro purchase status is still handled by RevenueCat and the app stores.</p>
+      <p>If a guest signs into an already existing account, local progress is merged into that account, and earlier anonymous leaderboard entries may remain.</p>
+      <p>Google processes Firebase Authentication and Cloud Firestore as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>. Apple processes Sign in with Apple as described in <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+
+      <h2>Account deletion</h2>
+      <p>Players can sign out or delete their account in the app from Stats, Save your progress. Deletion removes the cloud backup, the account's leaderboard entries, and the Firebase account. Progress stored locally on the device remains on that device.</p>
+      <p>You can also request deletion by emailing <a href="mailto:twistle.support@gmail.com">twistle.support@gmail.com</a>. Include the email address on the linked account, or say that Apple shared a private relay address, so the account can be found. I will delete the cloud backup, the account's leaderboard entries, and the Firebase account. Local progress on a device you still have is not removed by that email request.</p>
 
       <h2>Advertising (Google AdMob)</h2>
       <p>Free users may opt in to watch rewarded video ads, for example to get extra hints. Those ads are served by Google AdMob. Google AdMob may collect device identifiers and advertising identifiers, and may process related device and ad-interaction data, as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
@@ -56,17 +67,17 @@
 
       <h2>In-app purchases (RevenueCat, Apple App Store, Google Play)</h2>
       <p>Twistle Pro is a one-time <code>$4.99</code> unlock. The purchase is processed by the Apple App Store on iOS or by Google Play on Android. Apple or Google handles payment. I do not receive your payment card data.</p>
-      <p>Purchase status is managed with RevenueCat using anonymous app user IDs. RevenueCat does not receive a name or email from Twistle for that check, and Kira Apps does not receive your name, email, or payment card data.</p>
+      <p>Purchase status is managed with RevenueCat using anonymous app user IDs. RevenueCat does not receive a name or email from Twistle for that check, and Kira Apps does not receive your name, email, or payment card data for that purchase.</p>
       <p>Apple's terms or Google Play's terms apply to the purchase, including refunds handled by Apple or Google.</p>
 
       <h2>Network and third-party code</h2>
-      <p>Twistle does not send core puzzle progress, streaks, archive history, or settings to a Kira Apps server. Ordinary puzzle play is local-first and can be done offline.</p>
-      <p>Third parties that may process data when you use the related feature are Google AdMob for rewarded ads, RevenueCat together with the Apple App Store or Google Play for the Twistle Pro unlock, and Google Firebase for optional leaderboards. Their own policies apply to the data they process.</p>
+      <p>For guest play, Twistle does not send puzzle progress, streaks, archive history, or settings off the device. Linked accounts send the cloud backup described above to Cloud Firestore. Ordinary puzzle play is local-first and can be done offline.</p>
+      <p>Third parties that may process data when you use the related feature are Google AdMob for rewarded ads, RevenueCat together with the Apple App Store or Google Play for the Twistle Pro unlock, Google Firebase for optional leaderboards and optional accounts, and Google or Apple when you link a sign-in. Their own policies apply to the data they process.</p>
       <p>This privacy policy and the terms of service are hosted pages. Opening them uses the network. Opening those pages does not send your puzzle progress.</p>
 
       <h2>Children</h2>
-      <p>Twistle is appropriate for all ages. It does not knowingly collect personal information from children. There is no Twistle email or password account, and Kira Apps does not ask a child for an email address or payment card. Leaderboards do not require a name. A display name is optional and player-chosen.</p>
-      <p>Rewarded ads, the Twistle Pro purchase, and optional leaderboards are optional. A parent or guardian should supervise a child's use of ads, in-app purchases, and leaderboards. Purchases are completed through the Apple App Store or Google Play, which may require the account holder's approval.</p>
+      <p>Twistle is appropriate for all ages. It does not knowingly collect personal information from children. Guest play does not require an account, and Kira Apps does not ask a child for an email address or payment card. Sign-in is optional. If a child links Google or Apple, the provider may share an email address with Firebase Authentication, as described above. Leaderboards do not require a name. A display name is optional and player-chosen.</p>
+      <p>Rewarded ads, the Twistle Pro purchase, optional leaderboards, and optional sign-in are optional. A parent or guardian should supervise a child's use of ads, in-app purchases, leaderboards, and account linking. Purchases are completed through the Apple App Store or Google Play, which may require the account holder's approval.</p>
 
       <h2>Changes</h2>
       <p>I may update this policy by posting a new version and changing the date above. The new version applies from that date. If a later version changes what leaves the device, I will update this policy before that version ships.</p>
@@ -76,7 +87,7 @@
         Armen Kirakosyan<br>
         Kira Apps<br>
         Armenia<br>
-        <a href="mailto:receiptsapp.support@gmail.com">receiptsapp.support@gmail.com</a>
+        <a href="mailto:twistle.support@gmail.com">twistle.support@gmail.com</a>
       </address>
     </article>
   </main>
