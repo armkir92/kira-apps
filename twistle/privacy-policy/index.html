@@ -23,7 +23,7 @@
   <main id="main">
     <article class="prose">
       <h1>Privacy policy</h1>
-      <p class="meta"><strong>Last updated:</strong> December 27, 2026</p>
+      <p class="meta"><strong>Last updated:</strong> December 31, 2026</p>
       <p>This policy describes Twistle for Android and iOS. It is published at <a href="https://armkir92.github.io/kira-apps/twistle/privacy-policy/">https://armkir92.github.io/kira-apps/twistle/privacy-policy/</a>.</p>
       <p>I am Armen Kirakosyan, an individual in Armenia. I publish Twistle under my personal developer accounts as Kira Apps. Twistle is not a company product. Guest play is the default, and no account is required. Twistle has no email or password account. Guests use Firebase Anonymous Authentication for leaderboards. Players can optionally link Google sign-in or Sign in with Apple, as described below.</p>
 
@@ -46,7 +46,14 @@
       <p>For guest play, those core records remain stored locally on your device. Guest puzzle progress stays on the device. Twistle does not send guest puzzle progress, streaks, archive history, or settings to Cloud Firestore. If you link an account, Twistle backs up the records described in Optional accounts and cloud backup. Settings such as sound and haptics stay on the device even if you link an account. If leaderboard sync is active, Twistle submits the leaderboard records described below. Uninstalling Twistle removes the app's files from the device. A later restore of a device backup can put those files back on a device you control. I do not receive that backup.</p>
 
       <h2>Optional Leaderboards (Google Firebase)</h2>
-      <p>Leaderboard sync is optional. Guests use Firebase Anonymous Authentication for leaderboards. If leaderboard sync is active, Twistle uses Cloud Firestore to submit puzzle scores for cross-platform leaderboards. Those scores include the size or difficulty bucket, move count, and solve counts. Twistle may also submit an optional player-chosen display name and Pro badge status. Leaderboard entries remain public: display name, scores, and Pro badge. No email or real name is required. If you choose a display name, that name is stored with the leaderboard entry so other players can see it.</p>
+      <p>Leaderboard sync is optional. Guests use Firebase Anonymous Authentication for leaderboards. If leaderboard sync is active, Twistle uses Cloud Firestore to submit puzzle scores for cross-platform leaderboards. Leaderboards are separated by board size (5×5, 7×7, 9×9) and difficulty (Easy, Medium, Hard), with an Overall board that spans difficulties. Practice mode has its own separate leaderboards.</p>
+      <p>Twistle stores the following leaderboard entries in Firestore:</p>
+      <ul>
+        <li><strong>Daily (Today) entries:</strong> user ID, display name (1–24 characters, player-chosen), Pro badge status, moves, minimum moves, par, solve time, and score.</li>
+        <li><strong>All-Time and Overall entries:</strong> user ID, display name, Pro badge status, score, solve count, perfect count, and last active date.</li>
+        <li><strong>Practice Today and Practice All-Time entries:</strong> user ID, display name, Pro badge status, score, and solve count, plus index documents holding user ID, solve ID, and date.</li>
+      </ul>
+      <p>Display names and scores are public to other players. No email or real name is required. If you choose a display name, that name is stored with the leaderboard entry so other players can see it.</p>
       <p>For guests, Firebase Anonymous Authentication creates an anonymous identifier for that sync. It does not ask for an email address, a real name, or a password. If you have linked Google or Apple, leaderboard entries still remain public in the same way. Google processes the leaderboard data as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>.</p>
       <p>Players can play offline without using leaderboards. Puzzle play, streaks, archive history, and settings continue to work on the device when leaderboard sync is off or the device has no network.</p>
 
@@ -57,7 +64,7 @@
       <p>If a guest signs into an already existing account, local progress is merged into that account, and earlier anonymous leaderboard entries may remain.</p>
       <p>Google processes Firebase Authentication and Cloud Firestore as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>. Apple processes Sign in with Apple as described in <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
 
-      <h2>Account deletion</h2>
+      <h2 id="account-deletion">Account deletion</h2>
       <p>Players can sign out or delete their account in the app from Stats, Save your progress. Deletion removes the cloud backup, the account's leaderboard entries, and the Firebase account. Progress stored locally on the device remains on that device.</p>
       <p>You can also request deletion by emailing <a href="mailto:twistle.support@gmail.com">twistle.support@gmail.com</a>. Include the email address on the linked account, or say that Apple shared a private relay address, so the account can be found. I will delete the cloud backup, the account's leaderboard entries, and the Firebase account. Local progress on a device you still have is not removed by that email request.</p>
 
